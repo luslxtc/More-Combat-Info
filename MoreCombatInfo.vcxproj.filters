@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="More Combat Info">
+      <UniqueIdentifier>{7e0f8372-161f-4b96-b38c-0d760b21f154}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared Runtime">
+      <UniqueIdentifier>{a2e5d232-9ef4-4def-b00c-97fc3d2a9b97}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Shared Combat Math">
+      <UniqueIdentifier>{a5b42d0e-06e8-487c-b9ed-c6a25d62ff48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="Dependencies">
+      <UniqueIdentifier>{f37cf0d6-bd67-40ce-a9cc-bda4954f51b3}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\more_combat_info\entry.cpp"><Filter>More Combat Info</Filter></ClCompile>
+    <ClCompile Include="src\more_combat_info\frontend.cpp"><Filter>More Combat Info</Filter></ClCompile>
+    <ClCompile Include="src\more_combat_info\ui.cpp"><Filter>More Combat Info</Filter></ClCompile>
+    <ClCompile Include="src\more_combat_info\ui_model.cpp"><Filter>More Combat Info</Filter></ClCompile>
+    <ClCompile Include="src\more_combat_info\strings.cpp"><Filter>More Combat Info</Filter></ClCompile>
+    <ClCompile Include="src\more_combat_info\diagnostics\diagnostics.cpp"><Filter>More Combat Info</Filter></ClCompile>
+    <ClCompile Include="src\distance\process_reader.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\charge_time\attack_prediction.cpp"><Filter>Shared Combat Math</Filter></ClCompile>
+    <ClCompile Include="src\charge_time\attack_names.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\charge_time\attack_trace.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClInclude Include="src\more_combat_info\product.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\ui.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\ui_model.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\strings.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\diagnostics\diagnostics.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\diagnostics\publisher.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\sampler.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\poll_stats.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\configuration.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\diagnostics_path.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\read_only_ini.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\more_combat_info\default_text.h"><Filter>More Combat Info</Filter></ClInclude>
+    <ClInclude Include="src\runtime\object_hooks.h"><Filter>Shared Runtime</Filter></ClInclude>
+    <ClInclude Include="src\runtime\sync.h"><Filter>Shared Runtime</Filter></ClInclude>
+    <ResourceCompile Include="src\more_combat_info\version.rc"><Filter>More Combat Info</Filter></ResourceCompile>
+    <None Include="src\runtime\d3d11_proxy.def"><Filter>Shared Runtime</Filter></None>
+    <ClCompile Include="src\runtime\d3d11_proxy.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\runtime\d3d11_ui.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\runtime\overlay.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\distance\distance.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\distance\image_identity.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\combat_snapshot\snapshot_builder.cpp"><Filter>Shared Combat Math</Filter></ClCompile>
+    <ClCompile Include="src\damage_retention\retention.cpp"><Filter>Shared Runtime</Filter></ClCompile>
+    <ClCompile Include="src\combat_math\range_damage.cpp"><Filter>Shared Combat Math</Filter></ClCompile>
+    <ClCompile Include="src\combat_math\hit_path.cpp"><Filter>Shared Combat Math</Filter></ClCompile>
+    <ClCompile Include="src\combat_math\perk_range.cpp"><Filter>Shared Combat Math</Filter></ClCompile>
+    <ClCompile Include="src\combat_math\damage_prediction.cpp"><Filter>Shared Combat Math</Filter></ClCompile>
+    <ClCompile Include="src\combat_math\attack_bonuses.cpp"><Filter>Shared Combat Math</Filter></ClCompile>
+    <ClCompile Include="libs\imgui\imgui.cpp"><Filter>Dependencies</Filter></ClCompile>
+    <ClCompile Include="libs\imgui\imgui_draw.cpp"><Filter>Dependencies</Filter></ClCompile>
+    <ClCompile Include="libs\imgui\imgui_tables.cpp"><Filter>Dependencies</Filter></ClCompile>
+    <ClCompile Include="libs\imgui\imgui_widgets.cpp"><Filter>Dependencies</Filter></ClCompile>
+    <ClCompile Include="libs\imgui\backends\imgui_impl_dx11.cpp"><Filter>Dependencies</Filter></ClCompile>
+  </ItemGroup>
+</Project>

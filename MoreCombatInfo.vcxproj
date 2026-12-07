@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{1fc17f91-eedb-407a-bf31-427ffa431c29}</ProjectGuid>
+    <RootNamespace>MoreCombatInfo</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>More Combat Info</ProjectName>
+    <MciGameVersion Condition="'$(MciGameVersion)'==''">1.7.28.11</MciGameVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <!-- Dynamic UCRT/CRT packaging keeps the static runtime's extra kernel32
+         imports out of the proxy. The v145 compiler still refuses whole-program
+         LTCG for the ImGui units on this project, so keep local optimization. -->
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <IncludePath>$(ProjectDir);$(ProjectDir)libs;$(VC_IncludePath);$(WindowsSDK_IncludePath);</IncludePath>
+    <TargetName>d3d11</TargetName>
+    <OutDir>$(ProjectDir)bin\MoreCombatInfo\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\MoreCombatInfo\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <IncludePath>$(ProjectDir);$(ProjectDir)libs;$(VC_IncludePath);$(WindowsSDK_IncludePath);</IncludePath>
+    <TargetName>d3d11</TargetName>
+    <OutDir>$(ProjectDir)bin\MoreCombatInfo\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\MoreCombatInfo\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(MciGameVersion)'=='1.7.28.11'">
+    <OutDir>$(ProjectDir)bin\MoreCombatInfo\Steam-1.7.28.11\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)obj\MoreCombatInfo\Steam-1.7.28.11\$(Configuration)\</IntDir>
+  </PropertyGroup>
+  <ItemDefinitionGroup>
+    <Link>
+      <ModuleDefinitionFile>$(ProjectDir)src\runtime\d3d11_proxy.def</ModuleDefinitionFile>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>_DEBUG;_WINDOWS;_USRDLL;MORE_COMBAT_INFO_BUILD;_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)libs;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link><GenerateMapFile>true</GenerateMapFile><MapFileName>$(OutDir)MoreCombatInfo.map</MapFileName>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalDependencies>kernel32.lib;version.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <SDLCheck>true</SDLCheck>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <PreprocessorDefinitions>NDEBUG;_WINDOWS;_USRDLL;MORE_COMBAT_INFO_BUILD;_DISABLE_CONSTEXPR_MUTEX_CONSTRUCTOR;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp17</LanguageStandard>
+      <AdditionalIncludeDirectories>$(ProjectDir);$(ProjectDir)libs;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+    </ClCompile>
+    <Link><GenerateMapFile>true</GenerateMapFile><MapFileName>$(OutDir)MoreCombatInfo.map</MapFileName>
+      <SubSystem>Windows</SubSystem>
+      <EnableCOMDATFolding>true</EnableCOMDATFolding>
+      <OptimizeReferences>true</OptimizeReferences>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <AdditionalOptions>/PDBALTPATH:%_PDB% /BREPRO %(AdditionalOptions)</AdditionalOptions>
+      <AdditionalDependencies>kernel32.lib;version.lib;bcrypt.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <None Include="src\runtime\d3d11_proxy.def" />
+    <ClCompile Include="src\more_combat_info\entry.cpp" />
+    <ClCompile Include="src\more_combat_info\frontend.cpp" />
+    <ClCompile Include="src\more_combat_info\ui.cpp" />
+    <ClCompile Include="src\more_combat_info\ui_model.cpp" />
+    <ClCompile Include="src\more_combat_info\strings.cpp" />
+    <ClCompile Include="src\more_combat_info\diagnostics\diagnostics.cpp" />
+    <ClCompile Include="src\distance\process_reader.cpp" />
+    <ClCompile Include="src\charge_time\attack_prediction.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="src\charge_time\attack_names.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="src\charge_time\attack_trace.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClInclude Include="src\more_combat_info\product.h" /><ClInclude Include="src\runtime\object_hooks.h" />
+    <ClInclude Include="src\more_combat_info\sampler.h" />
+    <ClInclude Include="src\more_combat_info\poll_stats.h" />
+    <ClInclude Include="src\more_combat_info\configuration.h" /><ClInclude Include="src\more_combat_info\diagnostics_path.h" />
+    <ClInclude Include="src\more_combat_info\read_only_ini.h" />
+    <ClInclude Include="src\more_combat_info\default_text.h" />
+    <ClInclude Include="src\more_combat_info\ui.h" />
+    <ClInclude Include="src\more_combat_info\ui_model.h" />
+    <ClInclude Include="src\more_combat_info\strings.h" />
+    <ClInclude Include="src\more_combat_info\diagnostics\diagnostics.h" />
+    <ClInclude Include="src\more_combat_info\diagnostics\publisher.h" />
+    <ResourceCompile Include="src\more_combat_info\version.rc" />
+  </ItemGroup>
+  <Import Project="tools\build\shared-hud.props" />
+  <Target Name="ValidateMciGameVersion" BeforeTargets="PrepareForBuild">
+    <Error Condition="'$(MciGameVersion)'!='1.7.28.11'" Text="Unsupported More Combat Info Steam game version: $(MciGameVersion)" />
+  </Target>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+</Project>

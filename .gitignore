@@ -1,0 +1,13 @@
+/bin/
+/obj/
+/build-logs/
+/.vs/
+*.user
+*.pdb
+*.obj
+*.map
+*.dll
+*.exe
+*.dmp
+*.log
+*.jsonl

@@ -1,0 +1,49 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- Runtime, math, and graphics sources used by More Combat Info. -->
+  <ItemGroup>
+    <ClCompile Include="src\runtime\d3d11_proxy.cpp" />
+    <ClCompile Include="src\runtime\d3d11_ui.cpp" />
+    <ClCompile Include="src\runtime\overlay.cpp" />
+    <ClCompile Include="src\distance\distance.cpp" />
+    <ClCompile Include="src\distance\image_identity.cpp" />
+    <ClCompile Include="src\combat_snapshot\snapshot_builder.cpp" />
+    <ClCompile Include="src\damage_retention\retention.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="src\combat_math\range_damage.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="src\combat_math\hit_path.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="src\combat_math\perk_range.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="src\combat_math\damage_prediction.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="src\combat_math\attack_bonuses.cpp"><FloatingPointModel>Strict</FloatingPointModel></ClCompile>
+    <ClCompile Include="libs\imgui\imgui.cpp" />
+    <ClCompile Include="libs\imgui\imgui_draw.cpp" />
+    <ClCompile Include="libs\imgui\imgui_tables.cpp" />
+    <ClCompile Include="libs\imgui\imgui_widgets.cpp" />
+    <ClCompile Include="libs\imgui\backends\imgui_impl_dx11.cpp" />
+    <ClInclude Include="src\runtime\d3d11_proxy.h" />
+    <ClInclude Include="src\runtime\d3d11_ui.h" />
+    <ClInclude Include="src\runtime\frontend.h" />
+    <ClInclude Include="src\runtime\overlay.h" />
+    <ClInclude Include="src\runtime\read_only_memory.h" />
+    <ClInclude Include="src\runtime\sync.h" />
+    <ClInclude Include="src\distance\distance.h" />
+    <ClInclude Include="src\distance\image_identity.h" />
+    <ClInclude Include="src\combat_snapshot\snapshot_builder.h" />
+    <ClInclude Include="src\distance\platform_layout.h" />
+    <ClInclude Include="src\distance\process_reader.h" />
+    <ClInclude Include="src\damage_retention\retention.h" />
+    <ClInclude Include="src\combat_math\hit_path.h" />
+    <ClInclude Include="src\combat_math\perk_range.h" />
+    <ClInclude Include="src\combat_math\damage_prediction.h" />
+    <ClInclude Include="src\combat_math\attack_bonuses.h" />
+    <ClInclude Include="src\combat_math\attack_snapshot.h" />
+    <ClInclude Include="src\combat_math\conditions.h" />
+    <ClInclude Include="src\combat_math\range_damage.h" />
+    <ClInclude Include="libs\imgui\imgui.h" />
+    <ClInclude Include="libs\imgui\imgui_internal.h" />
+    <ClInclude Include="libs\imgui\imconfig.h" />
+    <ClInclude Include="libs\imgui\imstb_rectpack.h" />
+    <ClInclude Include="libs\imgui\imstb_textedit.h" />
+    <ClInclude Include="libs\imgui\imstb_truetype.h" />
+    <ClInclude Include="libs\imgui\backends\imgui_impl_dx11.h" />
+  </ItemGroup>
+</Project>
